@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khám Phá Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --dark: #1a1410;
+      --gold: #c8922a;
+      --rust: #b84c1e;
+      --sage: #5a7a5e;
+      --text: #2d2520;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(200,146,42,.18) 0%, transparent 50%),
+        linear-gradient(0deg, rgba(26,20,16,.85) 0%, rgba(26,20,16,.3) 100%);
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .55;
+      animation: zoomIn 18s ease-out forwards;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(1.12); }
+      to   { transform: scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem;
+      animation: fadeUp .9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: .6rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .sub {
+      font-size: clamp(.9rem, 2vw, 1.1rem);
+      color: rgba(245,240,232,.65);
+      margin-top: 1.4rem;
+      max-width: 480px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+    }
+
+    /* section title */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-label span {
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+    }
+
+    /* ── GALLERY ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 12px;
+      margin-bottom: 5rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: 1 / 8; grid-row: 1; }
+    .gallery-item:nth-child(2) { grid-column: 8 / 13; grid-row: 1; }
+    .gallery-item:nth-child(3) { grid-column: 1 / 5; grid-row: 2; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.4,0,.2,1);
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: .7rem 1rem;
+      background: linear-gradient(to top, rgba(26,20,16,.78), transparent);
+      color: var(--cream);
+      font-size: .78rem;
+      letter-spacing: .05em;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    /* ── HIGHLIGHTS LIST ── */
+    .highlights {
+      margin-bottom: 5rem;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .highlight-grid li {
+      background: white;
+      border-radius: 6px;
+      padding: 1.8rem 1.6rem;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .highlight-grid li:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    }
+
+    .highlight-grid li strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--rust);
+      margin-bottom: .5rem;
+    }
+
+    .highlight-grid li p {
+      font-size: .88rem;
+      line-height: 1.65;
+      color: #5a4e45;
+    }
+
+    /* ── ARTICLE SECTION ── */
+    article {
+      background: white;
+      border-radius: 8px;
+      padding: 3rem;
+      box-shadow: 0 4px 40px rgba(0,0,0,.07);
+      margin-bottom: 5rem;
+    }
+
+    article h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+
+    article p {
+      font-size: .95rem;
+      line-height: 1.85;
+      color: #4a4040;
+      margin-bottom: 1rem;
+      max-width: 68ch;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 1.2rem;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      color: var(--rust);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+      transition: color .2s, gap .2s;
+    }
+
+    .cta-link:hover { color: var(--gold); gap: .9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(245,240,232,.5);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: .8rem;
+      letter-spacing: .08em;
+    }
+
+    footer strong { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: 220px 220px 220px;
+      }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(2),
+      .gallery-item:nth-child(3) {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      article { padding: 1.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <img
+      class="hero-bg"
+      src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80"
+      alt="Ruộng bậc thang Mù Cang Chải nhìn từ trên cao"
+    />
+    <div class="hero-content">
+      <p class="eyebrow">Hành trình khám phá</p>
+      <h1>Việt <em>Nam</em></h1>
+      <p class="sub">Dải đất hình chữ S — nơi thiên nhiên hùng vĩ gặp gỡ văn hóa ngàn năm</p>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- Gallery -->
+    <div class="section-label"><span>Phong cảnh nổi bật</span></div>
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1557750255-c76072a7aad1?w=900&q=80"
+          alt="Vịnh Hạ Long với những núi đá vôi hùng vĩ"
+        />
+        <div class="gallery-caption">Vịnh Hạ Long, Quảng Ninh</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=700&q=80"
+          alt="Phố cổ Hội An về đêm lung linh đèn lồng"
+        />
+        <div class="gallery-caption">Phố cổ Hội An, Quảng Nam</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=600&q=80"
+          alt="Ruộng lúa xanh mướt miền Tây sông nước"
+        />
+        <div class="gallery-caption">Đồng bằng sông Cửu Long</div>
+      </div>
+
+    </div>
+
+    <!-- Highlights list -->
+    <section class="highlights">
+      <div class="section-label"><span>Điểm đến không thể bỏ lỡ</span></div>
+      <ul class="highlight-grid">
+        <li>
+          <strong>Vịnh Hạ Long</strong>
+          <p>Di sản thiên nhiên thế giới với hơn 1.600 hòn đảo đá vôi nổi giữa làn nước xanh ngọc bích của Vịnh Bắc Bộ.</p>
+        </li>
+        <li>
+          <strong>Phố cổ Hội An</strong>
+          <p>Đô thị thương cảng cổ được UNESCO công nhận, nổi tiếng với những con phố đèn lồng và kiến trúc giao thoa Á–Âu.</p>
+        </li>
+        <li>
+          <strong>Sapa & Mù Cang Chải</strong>
+          <p>Ruộng bậc thang vàng óng trải dài theo sườn núi, bản làng dân tộc thiểu số mang nét văn hóa đặc sắc.</p>
+        </li>
+        <li>
+          <strong>Thành phố Hồ Chí Minh</strong>
+          <p>Trung tâm kinh tế sôi động nhất Việt Nam — nơi cao ốc hiện đại và những ngôi chùa cổ kính cùng tồn tại.</p>
+        </li>
+        <li>
+          <strong>Phong Nha – Kẻ Bàng</strong>
+          <p>Hệ thống hang động kỳ vĩ nhất thế giới, bao gồm Sơn Đoòng — hang động tự nhiên lớn nhất hành tinh.</p>
+        </li>
+        <li>
+          <strong>Đồng bằng sông Cửu Long</strong>
+          <p>Mạng lưới sông rạch chằng chịt, chợ nổi rực rỡ sắc màu và vườn cây trái nhiệt đới bốn mùa trĩu quả.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Article -->
+    <article>
+      <h2>Tại sao Việt Nam là điểm đến lý tưởng?</h2>
+      <p>
+        Trải dài hơn 3.000 km từ Bắc xuống Nam, Việt Nam sở hữu sự đa dạng địa lý hiếm có: từ đỉnh Fansipan phủ mây mù đến bãi biển Phú Quốc cát trắng nắng vàng. Mỗi vùng đất mang một bản sắc văn hóa riêng, tạo nên bức tranh đất nước phong phú và hấp dẫn.
+      </p>
+      <p>
+        Ẩm thực Việt Nam được thế giới công nhận là một trong những nền ẩm thực xuất sắc nhất châu Á — từ tô phở bốc khói buổi sáng Hà Nội đến bát bún bò Huế đậm đà hay dĩa cơm tấm Sài Gòn quen thuộc. Con người thân thiện, cởi mở và giá cả hợp lý khiến Việt Nam trở thành lựa chọn hàng đầu của du khách toàn cầu.
+      </p>
+      <a
+        class="cta-link"
+        href="https://vietnam.travel/vi"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Khám phá thêm tại Vietnam Tourism →
+      </a>
+    </article>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>© 2026 &nbsp;·&nbsp; Trang giới thiệu <strong>Việt Nam</strong> &nbsp;·&nbsp; Được xây dựng với HTML5 ngữ nghĩa</p>
+  </footer>
+
+</body>
+</html>
